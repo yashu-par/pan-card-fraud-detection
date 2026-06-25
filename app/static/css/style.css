@@ -1,0 +1,118 @@
+:root {
+  --navy: #0B3D91;
+  --navy-dark: #082b66;
+  --gold: #C9A227;
+  --bg: #F4F6F9;
+  --card-bg: #FFFFFF;
+  --fraud: #D32F2F;
+  --suspicious: #F57C00;
+  --genuine: #2E7D32;
+  --text: #1F2937;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.govt-header {
+  background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+  color: white;
+  padding: 18px 30px 0 30px;
+}
+.header-inner { display: flex; align-items: center; gap: 16px; }
+.emblem { font-size: 2.2rem; }
+.header-text h1 { margin: 0; font-size: 1.5rem; letter-spacing: 0.5px; }
+.header-text p { margin: 2px 0 0 0; font-size: 0.85rem; color: #D9E2F3; }
+
+.main-nav { margin-top: 14px; display: flex; gap: 4px; }
+.main-nav a {
+  color: #E5ECF8; text-decoration: none; padding: 10px 18px;
+  border-bottom: 3px solid transparent; font-weight: 600; font-size: 0.9rem;
+}
+.main-nav a.active, .main-nav a:hover {
+  border-bottom: 3px solid var(--gold); color: white;
+}
+
+.container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+
+.panel {
+  background: var(--card-bg); border-radius: 10px; padding: 24px;
+  margin-bottom: 24px; box-shadow: 0 2px 10px rgba(11,61,145,0.08);
+  border-top: 4px solid var(--navy);
+}
+.panel h2 { margin-top: 0; color: var(--navy); }
+
+.stats-bar { display: flex; gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  flex: 1; background: white; border-radius: 10px; padding: 18px;
+  text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border-bottom: 4px solid var(--navy);
+}
+.stat-card.fraud { border-bottom-color: var(--fraud); }
+.stat-card.suspicious { border-bottom-color: var(--suspicious); }
+.stat-card.genuine { border-bottom-color: var(--genuine); }
+.stat-num { display: block; font-size: 2rem; font-weight: 700; color: var(--navy); }
+.stat-label { font-size: 0.8rem; color: #6B7280; text-transform: uppercase; }
+
+.upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 16px 0; }
+.upload-box { border: 2px dashed #C7D2E3; border-radius: 8px; padding: 16px; }
+.upload-box label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--navy); }
+.upload-box input[type=file] { width: 100%; }
+.preview-img { width: 100%; max-height: 220px; object-fit: contain; margin-top: 10px; border-radius: 6px; }
+#webcamVideo { width: 100%; max-height: 220px; background: #000; border-radius: 6px; }
+.webcam-controls { margin-top: 8px; display: flex; gap: 8px; }
+
+.btn-primary {
+  background: var(--navy); color: white; border: none; padding: 12px 22px;
+  border-radius: 6px; font-weight: 600; cursor: pointer; text-decoration: none;
+  display: inline-block; margin-top: 10px;
+}
+.btn-primary:hover { background: var(--navy-dark); }
+.btn-secondary {
+  background: #EEF2F9; color: var(--navy); border: 1px solid #C7D2E3;
+  padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+.btn-secondary:hover { background: #DCE5F5; }
+
+#loadingMsg { margin-top: 14px; font-weight: 600; color: var(--navy); }
+
+.verdict-banner {
+  padding: 16px; border-radius: 8px; font-size: 1.3rem; font-weight: 700;
+  margin-bottom: 18px; text-align: center; color: white;
+}
+.verdict-banner.FRAUD { background: var(--fraud); }
+.verdict-banner.REAL { background: var(--genuine); }
+
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.fields-table { width: 100%; border-collapse: collapse; }
+.fields-table td { padding: 8px 10px; border-bottom: 1px solid #E5E9F0; }
+.fields-table td:first-child { font-weight: 600; color: var(--navy); width: 40%; }
+
+.reasons-box ul { padding-left: 18px; }
+.reasons-box li { margin-bottom: 6px; }
+
+.search-bar { display: flex; gap: 10px; margin-bottom: 16px; }
+.search-bar input { flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #C7D2E3; }
+
+.history-table { width: 100%; border-collapse: collapse; }
+.history-table th, .history-table td {
+  padding: 10px; border-bottom: 1px solid #E5E9F0; text-align: left; font-size: 0.9rem;
+}
+.history-table th { background: var(--navy); color: white; }
+.badge { padding: 4px 10px; border-radius: 12px; color: white; font-size: 0.78rem; font-weight: 700; }
+.badge.FRAUD { background: var(--fraud); }
+.badge.REAL { background: var(--genuine); }
+.govt-footer {
+  text-align: center; padding: 16px; color: #6B7280; font-size: 0.8rem;
+  border-top: 1px solid #E5E9F0; margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .upload-grid, .results-grid { grid-template-columns: 1fr; }
+  .stats-bar { flex-wrap: wrap; }
+}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stats-bar" id="statsBar">
+  <div class="stat-card"><span class="stat-num" id="statTotal">-</span><span class="stat-label">Total Scans</span></div>
+  <div class="stat-card fraud"><span class="stat-num" id="statFraud">-</span><span class="stat-label">Fraud</span></div>
+  <div class="stat-card genuine"><span class="stat-num" id="statReal">-</span><span class="stat-label">Real</span></div>
+</section>
+
+<section class="panel">
+  <h2>Upload PAN Card for Verification</h2>
+  <form id="analyzeForm">
+    <div class="upload-grid">
+      <div class="upload-box">
+        <label>PAN Card Image</label>
+        <input type="file" id="panImageInput" accept="image/*" required>
+        <img id="panPreview" class="preview-img" style="display:none;">
+      </div>
+      <div class="upload-box">
+        <label>Live Webcam Capture (optional, for Face Match)</label>
+        <video id="webcamVideo" autoplay playsinline></video>
+        <div class="webcam-controls">
+          <button type="button" id="startCamBtn" class="btn-secondary">Start Camera</button>
+          <button type="button" id="captureBtn" class="btn-secondary" disabled>Capture Photo</button>
+        </div>
+        <canvas id="webcamCanvas" style="display:none;"></canvas>
+        <img id="webcamPreview" class="preview-img" style="display:none;">
+      </div>
+    </div>
+    <button type="submit" class="btn-primary" id="analyzeBtn">Analyze PAN Card</button>
+  </form>
+  <div id="loadingMsg" style="display:none;">Analyzing... please wait</div>
+</section>
+
+<section class="panel" id="resultsPanel" style="display:none;">
+  <h2>Analysis Result</h2>
+  <div id="verdictBanner" class="verdict-banner"></div>
+  <div class="results-grid">
+    <table class="fields-table" id="fieldsTable"></table>
+    <div class="reasons-box">
+      <h3>Findings / Fraud Reasons</h3>
+      <ul id="reasonsList"></ul>
+    </div>
+  </div>
+  <a id="downloadReportBtn" class="btn-primary" href="#" target="_blank">Download PDF Report</a>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+{% endblock %}

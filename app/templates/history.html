@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Scan History</h2>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search by PAN number or Name...">
+    <button id="searchBtn" class="btn-secondary">Search</button>
+  </div>
+  <table class="history-table" id="historyTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>PAN Number</th><th>Name</th><th>Verdict</th>
+        <th>Fraud Score</th><th>Date</th><th>Report</th>
+      </tr>
+    </thead>
+    <tbody id="historyBody"></tbody>
+  </table>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
